@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reseller Panel — Beli Akses Panel Lengkap</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #4361ee;
+  --primary-light: #4895ef;
+  --primary-dark: #3a0ca3;
+  --secondary: #7209b7;
+  --accent: #f72585;
+  --success: #4cc9f0;
+  --dark-bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #f8fafc;
+  --text-light: #cbd5e1;
+  --border: #334155;
+  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  --gradient: linear-gradient(135deg, var(--primary), var(--primary-dark));
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--dark-bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ========== HEADER ========== */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 30px 20px;
+  background: var(--gradient);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: float 20s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes float {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  position: relative;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.header .tagline {
+  font-size: 1.2rem;
+  color: var(--text-light);
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  box-shadow: 0 4px 15px rgba(247, 37, 133, 0.4);
+}
+
+/* ========== BENEFITS SECTION ========== */
+.benefits {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.benefits h2 {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.benefit-item:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.benefit-item i {
+  color: var(--success);
+  font-size: 1.5rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* ========== PRICING CARDS ========== */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.pricing-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.pricing-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.card-header {
+  padding: 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-header.unlimited {
+  background: linear-gradient(135deg, #7209b7, #3a0ca3);
+}
+
+.card-header.user {
+  background: linear-gradient(135deg, #4361ee, #4895ef);
+}
+
+.card-header.admin {
+  background: linear-gradient(135deg, #f72585, #7209b7);
+}
+
+.card-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.card-header h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.card-price {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 5px;
+}
+
+.card-period {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.card-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.pricing-card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.features-list {
+  list-style: none;
+  margin-bottom: 25px;
+}
+
+.features-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.features-list li:last-child {
+  border-bottom: none;
+}
+
+.features-list li i {
+  color: var(--success);
+  font-size: 0.9rem;
+}
+
+.buy-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--gradient);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.buy-btn:hover {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(67, 97, 238, 0.4);
+}
+
+/* ========== PANEL OPTIONS ========== */
+.panel-options {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-options h4 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.option-item {
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.option-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--primary);
+}
+
+.option-item.selected {
+  background: rgba(67, 97, 238, 0.2);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.3);
+}
+
+.option-item .ram-size {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.option-item .ram-price {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+/* ========== FORMS ========== */
+.purchase-form {
+  display: none;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  margin-top: 20px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-light);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+  background: #128C7E;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+  
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .options-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .container {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .card-header h3 {
+    font-size: 1.5rem;
+  }
+  
+  .card-price {
+    font-size: 2rem;
+  }
+  
+  .options-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <header class="header">
+    <h1><i class="fas fa-bolt"></i> OPEN RESELLER PANEL</h1>
+    <p class="tagline">Full Akses Panel — Modal Receh, Untung Ga Receh!</p>
+    <div class="badge">
+      <i class="fas fa-shield-alt"></i> Server Milik Admin Sendiri
+    </div>
+  </header>
+
+  <!-- BENEFITS -->
+  <section class="benefits">
+    <h2><i class="fas fa-star"></i> Kenapa Harus Server Kita?</h2>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <i class="fas fa-bolt"></i>
+        <div>
+          <h4>Anti Delay & Lag</h4>
+          <p>Server kencang dan stabil 24/7</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <i class="fas fa-shield-alt"></i>
+        <div>
+          <h4>Keamanan Terjamin</h4>
+          <p>Anti rusuh, anti intip, anti colong</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <i class="fas fa-server"></i>
+        <div>
+          <h4>Server Pribadi</h4>
+          <p>Milik admin sendiri, bukan shared server</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <i class="fas fa-code"></i>
+        <div>
+          <h4>Full Support</h4>
+          <p>Support Node.js v1-24 & berbagai framework</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <div class="pricing-grid">
+    <!-- PANEL UNLIMITED -->
+    <div class="pricing-card">
+      <div class="card-header unlimited">
+        <div class="card-badge">POPULAR</div>
+        <h3>Panel RAM Options</h3>
+        <div class="card-price">Rp 1.000</div>
+        <div class="card-period">Mulai dari</div>
+      </div>
+      <div class="card-image">
+        <img src="https://img1.pixhost.to/images/10699/668961714_ochobot.jpg" alt="Panel Unlimited">
+      </div>
+      <div class="card-body">
+        <!-- Panel Options -->
+        <div class="panel-options">
+          <h4><i class="fas fa-memory"></i> Pilih Kapasitas RAM</h4>
+          <div class="options-grid" id="ramOptions">
+            <div class="option-item selected" data-size="2GB" data-price="1000">
+              <div class="ram-size">2GB</div>
+              <div class="ram-price">Rp 1.000</div>
+            </div>
+            <div class="option-item" data-size="3GB" data-price="2000">
+              <div class="ram-size">3GB</div>
+              <div class="ram-price">Rp 1.000</div>
+            </div>
+            <div class="option-item" data-size="4GB" data-price="3000">
+              <div class="ram-size">4GB</div>
+              <div class="ram-price">Rp 1.000</div>
+            </div>
+            <div class="option-item" data-size="5GB" data-price="4000">
+              <div class="ram-size">5GB</div>
+              <div class="ram-price">Rp 2.000</div>
+            </div>
+            <div class="option-item" data-size="6GB" data-price="5000">
+              <div class="ram-size">6GB</div>
+              <div class="ram-price">Rp 3.000</div>
+            </div>
+            <div class="option-item" data-size="7GB" data-price="6000">
+              <div class="ram-size">7GB</div>
+              <div class="ram-price">Rp 4.000</div>
+            </div>
+            <div class="option-item" data-size="8GB" data-price="7000">
+              <div class="ram-size">8GB</div>
+              <div class="ram-price">Rp 5.000</div>
+            </div>
+            <div class="option-item" data-size="9GB" data-price="8000">
+              <div class="ram-size">9GB</div>
+              <div class="ram-price">Rp 6.000</div>
+            </div>
+            <div class="option-item" data-size="10GB" data-price="9000">
+              <div class="ram-size">10GB</div>
+              <div class="ram-price">Rp 6.500</div>
+            </div>
+            <div class="option-item" data-size="UNLIMITED" data-price="10000">
+              <div class="ram-size">UNLIMITED</div>
+              <div class="ram-price">Rp 6.000</div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="features-list">
+          <li><i class="fas fa-check"></i> Anti lag & anti limit</li>
+          <li><i class="fas fa-check"></i> Cocok bot berat / multi-device</li>
+          <li><i class="fas fa-check"></i> Aktif 20-30 hari</li>
+          <li><i class="fas fa-check"></i> Support Node.js v1-24</li>
+          <li><i class="fas fa-check"></i> Garansi 15 hari (2x replace)</li>
+          <li><i class="fas fa-check"></i> Via Telegram</li>
+        </ul>
+        <button class="buy-btn" onclick="toggleForm('unlimited')">
+          <i class="fas fa-shopping-cart"></i> Beli Sekarang
+        </button>
+        <div id="formUnlimited" class="purchase-form">
+          <div class="form-group">
+            <label for="unliUsername"><i class="fas fa-user"></i> Username</label>
+            <input type="text" id="unliUsername" placeholder="Masukkan username">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-memory"></i> Paket Terpilih</label>
+            <div style="padding: 12px; background: rgba(255,255,255,0.1); border-radius: 8px;">
+              <span id="selectedPackage">2GB - Rp 1.000</span>
+            </div>
+          </div>
+          <button class="buy-btn" onclick="beliUnlimited()">
+            <i class="fab fa-whatsapp"></i> Lanjut ke WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- USER PANEL -->
+    <div class="pricing-card">
+      <div class="card-header user">
+        <div class="card-badge">RECOMMENDED</div>
+        <h3>Akses User Reseller</h3>
+        <div class="card-price">Rp 5.000</div>
+        <div class="card-period">Full Akses Web Panel</div>
+      </div>
+      <div class="card-image">
+        <img src="https://iili.io/fv3Rhbf.jpg" alt="Akses User">
+      </div>
+      <div class="card-body">
+        <ul class="features-list">
+          <li><i class="fas fa-check"></i> Akses akun cpanel via website</li>
+          <li><i class="fas fa-check"></i> Stabil & kencang 24/7</li>
+          <li><i class="fas fa-check"></i> Support Node.js v1-24</li>
+          <li><i class="fas fa-check"></i> Bisa jualan panel</li>
+          <li><i class="fas fa-check"></i> Open sewa bot / jasa digital</li>
+          <li><i class="fas fa-check"></i> Management user mudah</li>
+        </ul>
+        <button class="buy-btn" onclick="toggleForm('user')">
+          <i class="fas fa-shopping-cart"></i> Beli Sekarang
+        </button>
+        <div id="formUser" class="purchase-form">
+          <div class="form-group">
+            <label for="username"><i class="fas fa-user"></i> Username</label>
+            <input type="text" id="username" placeholder="Masukkan username">
+          </div>
+          <div class="form-group">
+            <label for="password"><i class="fas fa-key"></i> Password</label>
+            <input type="text" id="password" placeholder="Masukkan password">
+          </div>
+          <button class="buy-btn" onclick="beliUser()">
+            <i class="fab fa-whatsapp"></i> Lanjut ke WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="pricing-card">
+      <div class="card-header admin">
+        <div class="card-badge">PREMIUM</div>
+        <h3>Akses Admin Reseller Panel</h3>
+        <div class="card-price">Rp 10.000</div>
+        <div class="card-period">Sultan Features</div>
+      </div>
+      <div class="card-image">
+        <img src="https://iili.io/fv3U4Fp.jpg" alt="Akses Admin">
+      </div>
+      <div class="card-body">
+        <ul class="features-list">
+          <li><i class="fas fa-check"></i> Full akses admin website cpanel</li>
+          <li><i class="fas fa-check"></i> Bikin akun reseller sendiri</li>
+          <li><i class="fas fa-check"></i> Open reseller panel</li>
+          <li><i class="fas fa-check"></i> Management user lengkap</li>
+          <li><i class="fas fa-check"></i> Bisa jualan panel & bot</li>
+          <li><i class="fas fa-check"></i> Priority support 24/7</li>
+          <li><i class="fas fa-check"></i> Access to all features</li>
+        </ul>
+        <button class="buy-btn" onclick="beliAdmin()">
+          <i class="fas fa-crown"></i> Beli Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p><i class="fas fa-info-circle"></i> Semua pembelian mendapatkan support via WhatsApp</p>
+    <a href="https://whatsapp.com/channel/0029Vb71g6tLo4ha868Qwn3i" class="whatsapp-btn" target="_blank">
+      <i class="fab fa-whatsapp"></i> Testimoni Lengkap
+    </a>
+    <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.7;">
+      © 2024 AlzzXD official. All rights reserved.
+    </p>
+  </footer>
+</div>
+
+<script>
+const admin = "6285283386814";
+let selectedRamSize = "2GB";
+let selectedRamPrice = "1000";
+
+// Toggle form visibility
+function toggleForm(type) {
+  const forms = document.querySelectorAll('.purchase-form');
+  forms.forEach(form => form.style.display = 'none');
+  
+  if (type === 'unlimited') {
+    document.getElementById('formUnlimited').style.display = 'block';
+    document.getElementById('unliUsername').focus();
+    // Update selected package display
+    document.getElementById('selectedPackage').textContent = 
+      `${selectedRamSize} - Rp ${parseInt(selectedRamPrice).toLocaleString('id-ID')}`;
+  } else if (type === 'user') {
+    document.getElementById('formUser').style.display = 'block';
+    document.getElementById('username').focus();
+  }
+}
+
+// Handle RAM selection
+document.addEventListener('DOMContentLoaded', function() {
+  const options = document.querySelectorAll('.option-item');
+  
+  options.forEach(option => {
+    option.addEventListener('click', function() {
+      // Remove selected class from all options
+      options.forEach(opt => opt.classList.remove('selected'));
+      
+      // Add selected class to clicked option
+      this.classList.add('selected');
+      
+      // Update selected values
+      selectedRamSize = this.dataset.size;
+      selectedRamPrice = this.dataset.price;
+      
+      // Update card price display
+      const cardPrice = document.querySelector('.unlimited .card-price');
+      cardPrice.textContent = `Rp ${parseInt(selectedRamPrice).toLocaleString('id-ID')}`;
+    });
+  });
+  
+  // Add animation to cards on load
+  const cards = document.querySelectorAll('.pricing-card');
+  cards.forEach((card, index) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    
+    setTimeout(() => {
+      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }, 100 * index);
+  });
+});
+
+// Pembelian Unlimited/RAM Options
+function beliUnlimited() {
+  const username = document.getElementById('unliUsername').value.trim();
+  
+  if (!username) {
+    alert('Harap masukkan username!');
+    document.getElementById('unliUsername').focus();
+    return;
+  }
+  
+  const message = `*🏷️ PEMBELIAN PANEL RAM*
+  
+*Username:* ${username}
+*Paket:* ${selectedRamSize}
+*Harga:* Rp ${parseInt(selectedRamPrice).toLocaleString('id-ID')}
+  
+*Metode Pembayaran:* QRIS`;
+  
+  window.open(`https://wa.me/${admin}?text=${encodeURIComponent(message)}`, '_blank');
+}
+
+// Pembelian User
+function beliUser() {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+  
+  if (!username || !password
